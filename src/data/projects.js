@@ -1,0 +1,32 @@
+export const projects = [
+  {
+    id: 1,
+    title: "Castrol — 10-Year Anniversary",
+    category: "Anniversary Identity",
+    image: "/images/castrol.png",
+    status: "Published",
+    year: "2026",
+    tagline: "10 Years of Excellence",
+    description: "",
+  },
+  {
+    id: 2,
+    title: "Palestra Fitness Club",
+    category: "Brand Identity",
+    image: "/images/palestra.png",
+    status: "Published",
+    year: "2026",
+    tagline: "Built on Trust Driven by Results",
+    description: "",
+  },
+  {
+    id: 3,
+    title: "Phoenix Fitness",
+    category: "Brand Identity",
+    image: "/images/phoenix.png",
+    status: "Draft",
+    year: "2026",
+    tagline: "FAR BEYOND ORDINARY",
+    description: "",
+  },
+];
