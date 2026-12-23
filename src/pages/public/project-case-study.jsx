@@ -91,7 +91,11 @@ function ProjectCaseStudy() {
     );
   }
 
-  const journey = project.journey || [];
+  const journey = (project.journey || []).filter((stage) => {
+    const hasText = Boolean(stage.title?.trim() || stage.description?.trim());
+    const resolvedImage = journeyImageUrls[stage.id] || (stage.image?.startsWith("data:") ? stage.image : "");
+    return hasText || Boolean(resolvedImage);
+  });
   const backLink = previewToken && returnTo ? returnTo : "/";
 
   return (
@@ -138,12 +142,12 @@ function ProjectCaseStudy() {
                   <div className="public-stage-number">0{index + 1}</div>
                   <div className="public-stage-content">
                     <div className="public-stage-text">
-                      <h3>{stage.title}</h3>
-                      <p>{stage.description}</p>
+                      {stage.title?.trim() && <h3>{stage.title}</h3>}
+                      {stage.description?.trim() && <p>{stage.description}</p>}
                     </div>
-                    {stage.image && (
+                    {(journeyImageUrls[stage.id] || (stage.image?.startsWith("data:") ? stage.image : "")) && (
                       <div className="public-stage-image">
-                        <img src={journeyImageUrls[stage.id] || (stage.image?.startsWith("data:") ? stage.image : "")} alt={stage.title || `Creative process ${index + 1}`} />
+                        <img src={journeyImageUrls[stage.id] || stage.image} alt={stage.title || `Creative process ${index + 1}`} />
                       </div>
                     )}
                   </div>
